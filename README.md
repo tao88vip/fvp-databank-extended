@@ -65,6 +65,7 @@ fvp-databank-extended v23 FINAL
 ## 与 FVP 文本回跳补丁兼容
 
 主补丁**不内置** [NovaJack-debug/fvp-text-jump](https://github.com/NovaJack-debug/fvp-text-jump)。
+这里兼容的是该项目的《樱花，萌放。》HCB 实现，即 `hcb` 分支及 1.06 稳定版。
 
 Data Bank 会保留：
 
@@ -74,6 +75,13 @@ s600..s663
 
 并跳过 Bank 75–83，因此可以与 `fvp-text-jump` 同时安装。仓库提供可选的组合构建脚本，
 供需要“Data Bank + 履历回跳”的用户验证合并结果。
+
+截至 2026-12-13，`hcb` 分支仍在 `build_sakura.py` 中使用 `RING = 64`、`BASE = 600`，
+与仓库内用于组合构建的源码一致。该分支取消了固定数量的说法不成立。
+
+`fvp-text-jump` 主分支自 1.10 起改用引擎层快照存储，不再依赖固定的 64 个 HCB 临时槽；
+1.11 又增加了《星辰恋曲的白色永恒 FHD》本篇与 Finale 适配。这些变化面向另外七作，
+不包含《樱花，萌放。》的引擎层适配，也不改变本项目的 `s600..s663` 预留。
 
 单独安装 text jump 仍按该项目的说明进行。
 
@@ -155,7 +163,7 @@ graph.bin
 ## 为什么不提供 Bank 46 和 75–83
 
 - Bank 46 是原游戏的 AUTO SAVE 特殊页面。
-- Bank 75–83 会进入 `fvp-text-jump` 使用的履历回跳槽范围。
+- Bank 75–83 会进入《樱花，萌放。》HCB 文本回跳补丁使用的 `s600..s663` 范围。
 - 跳过这些 Bank 后，Data Bank 扩展与 AUTO SAVE、履历回跳可以共存。
 
 ## 从源码构建
