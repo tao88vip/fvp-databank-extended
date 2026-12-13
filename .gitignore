@@ -23,3 +23,6 @@ build/
 dist/
 out/
 .venv/
+
+# Runtime install state
+.fvp-databank-extended/

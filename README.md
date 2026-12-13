@@ -1,86 +1,201 @@
-# fvp-databank-extended
+# FVP Data Bank Extended
 
-《樱花，萌放。》DATA BANK 扩展工具与可复现 profile。
+**面向 FVP 视觉小说的 DATA BANK 扩展项目。AI 辅助开发，当前已完成《樱花，萌放。》萌译民汉版与 Steam 版适配。**
 
-当前状态：`v23 FINAL`
+项目名称特意使用 `fvp-` 前缀，而没有绑定单一游戏名，为后续扩展更多 FVP 作品保留空间。
+不过 FVP 各作品的 Bank 布局、图集、特殊槽和 HCB 地址并不通用，因此每次适配仍需要
+独立的 profile、实机测试和兼容边界。
 
-> 本仓库只发布补丁构建器、验证器、profile 元数据和第三方源码引用。
-> 不包含游戏本体、完整 `Sakura.hcb`、完整 `graph.bin`、`patch.dat`、
-> 字体、图片、语音或存档。构建时必须由用户提供自己合法持有的游戏文件。
+适配工作会优先考虑原版存档容量较紧张、实际扩容收益较明显的作品，并根据需求逐步推进。
 
-## 支持的 profile
+项目只包含补丁构建器、验证器、地址 profile 和第三方源码。游戏本体、完整 HCB、
+graph、图片、字体、语音和存档均不随仓库发布。
 
-| Profile | 基底 | 普通 Bank | 普通存档容量 | 状态 |
-|---|---|---:|---:|---|
-| `sakura-moyu-databank108-v23` | 萌译民汉版 | 98 | 784 | 已验收 |
-| Steam DataBank108 v1 | Steam v1.18.2 | 98 | 784 | 已验收 |
+## 当前状态
 
-原版普通容量为 360。两个 profile 均净增加 424 个普通存档位，增幅 117.78%。
+| 作品 | Profile | 状态 |
+|---|---|---|
+| 樱花，萌放。萌译民汉版 | `sakura-moyu-databank108-v23` | 已完成并验收 |
+| 樱花，萌放。Steam v1.18.2 | Steam DataBank108 v1 | 已完成并验收 |
+| 五彩斑斓系列 | 尚未建立 | 规划中，尚未动工 |
+| 星空的记忆系列 | 暂不建立 | 现有容量较充足，暂无开发计划 |
+| 星辰恋曲的白色永恒系列 | 暂不建立 | 现有容量较充足，暂无开发计划 |
 
-## 定版功能
+当前版本：
 
-- 普通 Bank：`1..45、47..74、84..108`
-- 五列高度：`20、20、20、21、17`
-- AUTO SAVE：`s361..s368`
-- 普通存档上限：`s864`
-- 使用从原素材提取的字形生成普通、悬停、选中三态图集
-- 不修改游戏启动器
-- 仅替换 `graph.bin` 中的 `slf_prt_sheet`
+```text
+fvp-databank-extended v23 FINAL
+```
 
-两个 profile 的主产物都只包含 Data Bank 扩展。
+已完成的《樱花，萌放。》两个 profile 均为 98 个普通 Bank、784 个普通存档位。
+相对原版增加 424 个普通存档位，增幅 117.78%。
 
-萌译民汉版与 `NovaJack-debug/fvp-text-jump` 兼容。该补丁不是本项目的必需组件，
-但欢迎用户同时安装；Data Bank 会保留 `s600..s663` 并跳过 Bank 75–83，避免
-占用履历回跳槽。
+## 樱花萌放已完成内容
 
-仓库同时提供可选的组合构建脚本，用于验证两个补丁一起安装的结果。
+- 普通 Bank 从 45 个扩展到 98 个。
+- 每个 Bank 保持 8 个普通存档位。
+- 普通存档位从 360 个扩展到 784 个，最大可用槽为 `s864`。
+- AUTO SAVE 保持 `s361..s368`。
+- 使用原素材字形拼合新增数字，不引入外部字体。
+- 普通、悬停、选中三种按钮状态均按原版风格生成。
+- 五列按钮按真实 Bank 编号重新排列。
+- 不修改游戏启动器。
+- 只替换 `graph.bin` 中的 `slf_prt_sheet`，保留其余条目。
 
-## 非通用补丁
+当前五列布局：
 
-FVP 各作品的 Bank 行列数、AUTO SAVE、图集和脚本地址并不统一。本仓库中的
-profile 只适用于对应版本和指定 HCB SHA-256，不能直接用于其他 FVP 游戏。
+```text
+1..20
+21..40
+41..45、47..61
+62..74、84..91
+92..108
+```
 
-## 构建
+后续作品会沿用“通用工具 + 单作 profile”的结构，但不会继承樱花萌放的按钮数量或地址。
 
-1. 安装 Python 3.9+ 和 Rust。
-2. 准备对应版本的原版 HCB 和 graph。
-3. 先核对 `profiles/sakura-moyu/*.json` 中的 SHA-256。
-4. 按 [构建说明](docs/building.md) 提取图集、生成扩展图集、封装 graph，并构建/验证 HCB。
+### 暂不列入近期路线
 
-## 与 fvp-text-jump 同时安装
+星空的记忆系列和星辰恋曲的白色永恒系列在容量评估中已经表现出较充足的原生普通存档位，
+现阶段没有明显的扩容需求，因此暂不安排对应的 Data Bank profile。
 
-推荐安装顺序：
+这一判断属于开发优先级安排，并不表示这些作品无法适配；如果后续出现明确的存档容量需求，
+仍可按相同 profile 方式单独评估。
 
-1. 安装本项目的民汉 Data Bank 扩展。
-2. 使用兼容的 `fvp-text-jump` 合并流程，或使用仓库提供的
-   `tools/python/combine_textjump.py` 构建组合版。
+## 与 FVP 文本回跳补丁兼容
 
-组合版只用于验证和高级安装；主发布包不包含 `fvp-text-jump` 的代码。
+主补丁**不内置** [NovaJack-debug/fvp-text-jump](https://github.com/NovaJack-debug/fvp-text-jump)。
 
-仓库不会自动下载或分发游戏文件。
+Data Bank 会保留：
 
-## 回滚
+```text
+s600..s663
+```
 
-安装前必须备份：
+并跳过 Bank 75–83，因此可以与 `fvp-text-jump` 同时安装。仓库提供可选的组合构建脚本，
+供需要“Data Bank + 履历回跳”的用户验证合并结果。
+
+单独安装 text jump 仍按该项目的说明进行。
+
+## 安装前须知
+
+- 关闭游戏后再修改文件。
+- 备份原始 `Sakura.hcb` 和 `graph.bin`。
+- 先核对游戏版本和 HCB SHA-256。
+- 萌译版与 Steam 版的 HCB 地址不同，不能混用。
+- 不要把本补丁用于其他 FVP 游戏。
+- 不要在 Issue 中上传完整 HCB、graph、图片、字体或存档。
+
+正式安装器尚未随源码仓库发布。当前请按 [构建说明](docs/building.md) 从自己持有的游戏文件构建，
+或等待对应版本的 Release 包。
+
+## 安装与卸载
+
+构建出 `Sakura.hcb` 和 `graph.bin` 后，可使用 PowerShell 7 安装：
+
+```powershell
+pwsh ./tools/install/Install-DataBankExtended.ps1 `
+  -Profile steam `
+  -GameDir "<游戏目录>" `
+  -PatchedHcb "<构建出的 Sakura.hcb>" `
+  -PatchedGraph "<构建出的 graph.bin>"
+```
+
+萌译民汉版与 `fvp-text-jump` 的合并变体：
+
+```powershell
+pwsh ./tools/install/Install-DataBankExtended.ps1 `
+  -Profile moeli -WithTextJump `
+  -GameDir "<游戏目录>" `
+  -PatchedHcb "<合并后的 Sakura.hcb>" `
+  -PatchedGraph "<构建出的 graph.bin>"
+```
+
+卸载：
+
+```powershell
+pwsh ./tools/install/Uninstall-DataBankExtended.ps1 -GameDir "<游戏目录>"
+```
+
+安装器会在游戏目录内创建：
+
+```text
+.fvp-databank-extended/backup-v23/
+.fvp-databank-extended/install.json
+```
+
+原始 HCB/graph 会先复制成独立备份，再替换活动文件。若活动文件原本是硬链接，
+安装器只移动测试目录中的链接，不会修改它所指向的正式游戏文件。
+
+卸载前会核对当前安装哈希；文件已被其他程序修改时默认拒绝覆盖。
+
+## 支持的基底
+
+### 萌译民汉版
 
 ```text
 Sakura.hcb
-graph.bin
+946877DD0ED8FBF318BA5C73D20AFD46B9DCDC200AA7E8EDC610C437CC1C789B
 ```
 
-只恢复到与 profile 基底哈希完全匹配的版本。不要把萌译民汉版的 HCB 地址直接
-用于 Steam 版，反向同理。
+### Steam v1.18.2
 
-## 第三方代码与许可
+```text
+Sakura.hcb
+920B3EE1A360781F3B7F0F478444C69E64DD4D598ED748E4785F5AC27531257D
+```
 
-- `third_party/fvp-text-jump/` 来自 `NovaJack-debug/fvp-text-jump`，MIT License。
-- `tools/nvsg_pack/` 来自 `xmoezzz/rfvp` 的 `nvsg_pack` crate，MPL-2.0。
+### 两个版本共用的 graph
 
-详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+```text
+graph.bin
+555824B24F42F385298F07F4B5D3A6A2101B1FC2C4CEF420F42417BD47C129AE
+```
 
-## 项目许可证
+## 为什么不提供 Bank 46 和 75–83
 
-本项目原创代码采用 MIT License，见 [LICENSE](LICENSE)。
+- Bank 46 是原游戏的 AUTO SAVE 特殊页面。
+- Bank 75–83 会进入 `fvp-text-jump` 使用的履历回跳槽范围。
+- 跳过这些 Bank 后，Data Bank 扩展与 AUTO SAVE、履历回跳可以共存。
 
-`third_party/fvp-text-jump` 继续使用 MIT；`tools/nvsg_pack` 与
-`third_party/rfvp` 继续使用 MPL-2.0。详见 [LICENSING.md](LICENSING.md)。
+## 从源码构建
+
+环境要求：
+
+- Python 3.9+
+- Rust stable
+- 用户自己合法持有的游戏文件
+
+完整流程见 [docs/building.md](docs/building.md) 和 [docs/architecture.md](docs/architecture.md)。
+
+## 兼容范围
+
+本项目的 Bank 数量、按钮布局、AUTO SAVE 页面和图集 UV 都是根据具体游戏版本定制的，
+不是一套可以直接套用到所有 FVP 游戏的通用存档扩容器。当前只有《樱花，萌放。》两个
+profile 经过实机验收；五彩斑斓系列仍需独立分析和开发。
+
+详细限制与后续计划见 [docs/compatibility.md](docs/compatibility.md) 和
+[docs/roadmap.md](docs/roadmap.md)。
+
+## 开发与反馈
+
+- HCB 构建器：`tools/python/build_moeli.py`、`tools/python/build_steam.py`
+- HCB 验证器：`tools/python/verify_moeli.py`、`tools/python/verify_steam.py`
+- 图集与 NVSG：`tools/nvsg_pack/`
+- graph 替换与验证：`tools/python/replace_archive_entry.py`、`tools/python/verify_archive_replacement.py`
+- 兼容 profile：`profiles/sakura-moyu/`
+
+提交兼容性报告时，请提供游戏版本、汉化版本、启动入口、HCB 的 SHA-256 和复现步骤。
+请勿上传商业游戏资源或个人存档。
+
+## 致谢
+
+- [NovaJack-debug/fvp-text-jump](https://github.com/NovaJack-debug/fvp-text-jump)：履历回跳兼容范围与可选组合流程。
+- [xmoezzz/rfvp](https://github.com/xmoezzz/rfvp)：FVP HCB/NVSG 工具与格式参考。
+
+## 许可证
+
+本项目原创代码采用 MIT License。
+
+`third_party/fvp-text-jump` 使用 MIT；`tools/nvsg_pack` 与 `third_party/rfvp`
+继续使用 MPL-2.0。详见 [LICENSING.md](LICENSING.md)。
