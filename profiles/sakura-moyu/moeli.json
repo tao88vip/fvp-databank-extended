@@ -1,0 +1,36 @@
+{
+  "profile_id": "sakura-moyu-databank108-v23",
+  "display_name": "Sakura, Moyu. -as the Night's, Reincarnation- (Moeli localization)",
+  "status": "verified",
+  "version": "v23",
+  "base": {
+    "sakura_hcb_sha256": "946877DD0ED8FBF318BA5C73D20AFD46B9DCDC200AA7E8EDC610C437CC1C789B",
+    "graph_sha256": "555824B24F42F385298F07F4B5D3A6A2101B1FC2C4CEF420F42417BD47C129AE"
+  },
+  "output": {
+    "databank_only_hcb_sha256": "8D44458DF2BC73EF46DE164686D2BADB1AC4FB15CE8CA336ED6E24B76CF6C879",
+    "with_text_jump_hcb_sha256": "BC0F40ED3CD5A62417165E1E096353B1B7DD2732C4E3D36263143FBC1AD3F514",
+    "graph_sha256": "94B2FB4DF163968365CFFDBA3FBADC496E61D0DD28D0FB71E5A9452C92C1268C"
+  },
+  "banks": {
+    "normal": "1..45,47..74,84..108",
+    "count": 98,
+    "slots_per_bank": 8,
+    "normal_slot_limit": 864,
+    "auto_save": "361..368",
+    "text_jump": "600..663"
+  },
+  "layout": {
+    "columns": [20, 20, 20, 21, 17],
+    "x": [30, 62, 94, 126, 158],
+    "row_pitch": 30,
+    "button_size": [30, 25],
+    "auto_save_y": 689
+  },
+  "features": {
+    "text_jump_included": false,
+    "text_jump_compatible": true,
+    "text_jump_source": "NovaJack-debug/fvp-text-jump",
+    "optional_combined_variant": true
+  }
+}

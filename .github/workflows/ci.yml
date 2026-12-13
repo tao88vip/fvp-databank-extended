@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        shell: pwsh
+        run: |
+          python -m py_compile tools/python/*.py
+
+      - name: Validate profiles
+        shell: pwsh
+        run: |
+          Get-Content profiles/sakura-moyu/moeli.json -Raw | ConvertFrom-Json | Out-Null
+          Get-Content profiles/sakura-moyu/steam.json -Raw | ConvertFrom-Json | Out-Null
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Check nvsg tools
+        shell: pwsh
+        run: |
+          cargo check --manifest-path tools/nvsg_pack/Cargo.toml

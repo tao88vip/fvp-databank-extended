@@ -1,0 +1,31 @@
+{
+  "profile_id": "sakura-steam-databank108-v1",
+  "display_name": "Sakura, Moyu. -as the Night's, Reincarnation- Steam v1.18.2",
+  "status": "verified",
+  "version": "v23",
+  "base": {
+    "sakura_hcb_sha256": "920B3EE1A360781F3B7F0F478444C69E64DD4D598ED748E4785F5AC27531257D",
+    "graph_sha256": "555824B24F42F385298F07F4B5D3A6A2101B1FC2C4CEF420F42417BD47C129AE"
+  },
+  "output": {
+    "sakura_hcb_sha256": "6101C00459A8F27E443382B73B3660043FA654703524C549FBB6311997412E90",
+    "graph_sha256": "94B2FB4DF163968365CFFDBA3FBADC496E61D0DD28D0FB71E5A9452C92C1268C"
+  },
+  "banks": {
+    "normal": "1..45,47..74,84..108",
+    "count": 98,
+    "slots_per_bank": 8,
+    "normal_slot_limit": 864,
+    "auto_save": "361..368"
+  },
+  "layout": {
+    "columns": [20, 20, 20, 21, 17],
+    "x": [30, 62, 94, 126, 158],
+    "row_pitch": 30,
+    "button_size": [30, 25],
+    "auto_save_y": 689
+  },
+  "features": {
+    "text_jump_included": false
+  }
+}

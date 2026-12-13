@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+target/
+
+# Generated game-derived files
+*.hcb
+*.bin
+*.nvsg
+*.dat
+*.exe
+*.dll
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.webp
+*.otf
+*.ttf
+*.ani
+
+# Local build outputs
+build/
+dist/
+out/
+.venv/
