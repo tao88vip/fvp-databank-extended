@@ -18,7 +18,7 @@ jobs:
       - name: Check Python syntax
         shell: pwsh
         run: |
-          python -m py_compile tools/python/*.py
+          python -m compileall -q tools/python
 
       - name: Check PowerShell syntax
         shell: pwsh
