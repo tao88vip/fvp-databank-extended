@@ -5,9 +5,10 @@ This project records both AI-generated development work and physical verificatio
 - **Shimakaze (岛风君, [@tao88vip](https://github.com/tao88vip))** —
   project direction, requirements, release decisions, game-version verification,
   physical testing, UI and atlas acceptance, compatibility decisions, and feedback.
-- **OpenAI Codex** — AI-generated research, reverse engineering, HCB/bytecode work,
-  tooling, verification scripts, documentation, and compatibility analysis developed
-  through Codex.
+- **DeepSeek AI ([@deepseek-ai](https://github.com/deepseek-ai))** — AI-generated
+  research, reverse engineering, HCB/bytecode work, tooling, verification scripts,
+  documentation, and compatibility analysis developed through Codex Desktop using
+  the DeepSeek API.
 
 This is an independent project and has no inherited upstream repository.
 `fvp-text-jump`, `rfvp`, and `nvsg_pack` are third-party dependencies or technical
@@ -28,8 +29,9 @@ to follow the licenses recorded in `LICENSING.md` and `THIRD_PARTY_NOTICES.md`.
 - **岛风君（Shimakaze，[@tao88vip](https://github.com/tao88vip)）**：
   项目方向、需求定义、发布决策、游戏版本核对、人工实机测试、按钮与图集验收、
   兼容策略和问题反馈。
-- **OpenAI Codex**：通过 Codex 完成的 AI 生成研究、逆向分析、HCB 字节码修改、
-  工具与验证脚本、文档和兼容性核查。
+- **DeepSeek AI（[@deepseek-ai](https://github.com/deepseek-ai)）**：
+  通过 Codex Desktop 调用 DeepSeek API 完成的 AI 生成研究、逆向分析、
+  HCB 字节码修改、工具与验证脚本、文档和兼容性核查。
 
 本项目是独立项目，没有继承式上游仓库。`fvp-text-jump`、`rfvp` 和 `nvsg_pack`
 属于第三方依赖或技术参考资料，不计为本项目上游。其作者和许可证单独记录在
