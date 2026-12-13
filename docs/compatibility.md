@@ -36,3 +36,10 @@ As of 2026-12-13, the `hcb` branch still uses a fixed 64-entry ring beginning at
 the `main` branch since 1.10 uses snapshot storage with memory and disk budgets instead
 of those fixed HCB slots, but it does not provide a Sakura engine-layer adapter.
 Version 1.11 adds FHD support for two other titles and does not affect the Sakura range.
+
+`Sakura-1440p-patch` since 1.23 captures in-memory snapshots and persists manual-save
+history under `rewind-history/`; it no longer writes these slots for every dialogue.
+Its RFVP save manager still recognizes `s600..s663` as legacy rewind slots and can read
+the older `RWH1` and `RWH2` history chunks. The range remains reserved here to keep old
+saves, older patch versions, and future implementation changes from colliding without
+visible feedback.
