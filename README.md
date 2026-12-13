@@ -209,12 +209,8 @@ profile 经过实机验收；五彩斑斓系列仍需独立分析和开发。
 
 ## 贡献者
 
-- **岛风君（[@tao88vip](https://github.com/tao88vip)）**：项目发起、需求定义、游戏版本核对、
-  实机测试、按钮与图集验收、兼容策略和发布维护。
-- **OpenAI Codex**：AI 生成与研究、逆向分析、代码实现、验证脚本、文档和兼容性核查。
-
-第三方上游项目的作者见下方“致谢”和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，
-不计入本项目贡献者列表。
+人类贡献者、AI 贡献者、实机验收范围和第三方上游来源统一记录在
+[CONTRIBUTORS.md](CONTRIBUTORS.md)。
 
 ## 致谢
 
