@@ -8,6 +8,8 @@
 
 ## v23 FINAL - 2026-12-13
 
+- 发布萌译与 Steam 两个预构建安装包：
+  <https://github.com/tao88vip/fvp-databank-extended/releases/tag/v23>。
 - 定版 98 个普通 Bank / 784 个普通存档位。
 - 萌译民汉版和 Steam 版均完成实机验收。
 - 定版容量为 `s864`，AUTO SAVE 保持 `s361..s368`。

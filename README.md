@@ -33,6 +33,9 @@ graph、图片、字体、语音和存档均不随仓库发布。
 fvp-databank-extended v23 FINAL
 ```
 
+预构建安装包已发布：
+[GitHub Releases · v23](https://github.com/tao88vip/fvp-databank-extended/releases/tag/v23)。
+
 已完成的《樱花，萌放。》两个 profile 均为 98 个普通 Bank、784 个普通存档位。
 相对原版增加 424 个普通存档位，增幅 117.78%。
 
@@ -105,8 +108,9 @@ s600..s663
 - 不要把本补丁用于其他 FVP 游戏。
 - 不要在 Issue 中上传完整 HCB、graph、图片、字体或存档。
 
-包含补丁文件的预构建 Release 成品包尚未发布。当前请按 [构建说明](docs/building.md)
-从自己持有的游戏文件构建，或等待对应版本的 Release 包；源码中的安装与卸载脚本可以直接使用。
+可以从 [v23 Release](https://github.com/tao88vip/fvp-databank-extended/releases/tag/v23)
+下载包含补丁文件、profile、安装器和哈希清单的成品包。也可以按
+[构建说明](docs/building.md) 从自己持有的游戏文件构建；源码中的安装与卸载脚本可以直接使用。
 
 ## 安装与卸载
 

@@ -1,5 +1,10 @@
 # Install and uninstall
 
+Prebuilt v23 packages are available from
+<https://github.com/tao88vip/fvp-databank-extended/releases/tag/v23>.
+Each package includes a profile, installer, uninstaller, payload files, and
+`SHA256SUMS.txt`.
+
 The installer expects already-built HCB and graph files. It does not build them
 and it does not download game resources.
 
