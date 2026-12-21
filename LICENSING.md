@@ -1,6 +1,6 @@
 # Licensing
 
-The original code in this repository is licensed under the MIT License.
+The original code in this repository is licensed under the MIT + NO CLAUDE License (MITNC-1.0) (`LicenseRef-MITNC-1.0`).
 See [LICENSE](LICENSE).
 
 Third-party components retain their upstream licenses:
