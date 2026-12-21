@@ -223,7 +223,7 @@ profile 经过实机验收；五彩斑斓系列仍需独立分析和开发。
 
 ## 许可证
 
-本项目原创代码采用 MIT License。
+本项目原创代码采用 MIT + NO CLAUDE License (MITNC-1.0)，详见 [LICENSE](LICENSE)。
 
 `third_party/fvp-text-jump` 使用 MIT；`tools/nvsg_pack` 与 `third_party/rfvp`
 继续使用 MPL-2.0。详见 [LICENSING.md](LICENSING.md)。
